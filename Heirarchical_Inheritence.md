@@ -31,6 +31,92 @@ To write a Python program that uses **Hierarchical Inheritance** to input and di
 5. Display collected information using class methods.
 
 ## Program
-Add code here
-## Sample Output
+```
+class Details:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
 
+    def getName(self):
+        return self.name
+
+    def getAge(self):
+        return self.age
+
+
+class Employee(Details):
+    def __init__(self, name, age, employee_id, department):
+        super().__init__(name, age)
+        self.employee_id = employee_id
+        self.department = department
+
+    def getEmployeeDetails(self):
+        print("Employee Details")
+        print("Name       :", self.getName())
+        print("Age        :", self.getAge())
+        print("Employee ID:", self.employee_id)
+        print("Department :", self.department)
+
+
+class Patient(Details):
+    def __init__(self, name, age, patient_id, disease):
+        super().__init__(name, age)
+        self.patient_id = patient_id
+        self.disease = disease
+
+    def getPatientDetails(self):
+        print("Patient Details")
+        print("Name       :", self.getName())
+        print("Age        :", self.getAge())
+        print("Patient ID :", self.patient_id)
+        print("Disease    :", self.disease)
+
+
+# Employee input
+print("Enter Employee details")
+n1 = input("Name: ")
+a1 = int(input("Age: "))
+eid = input("Employee ID: ")
+dept = input("Department: ")
+
+# Patient input
+print("\nEnter Patient details")
+n2 = input("Name: ")
+a2 = int(input("Age: "))
+pid = input("Patient ID: ")
+dis = input("Disease: ")
+
+e = Employee(n1, a1, eid, dept)
+p = Patient(n2, a2, pid, dis)
+
+print()
+e.getEmployeeDetails()
+print()
+p.getPatientDetails()
+```
+##Sample Output
+```
+Enter Employee details
+Name: Ravi
+Age: 30
+Employee ID: E101
+Department: Sales
+
+Enter Patient details
+Name: Meena
+Age: 45
+Patient ID: P202
+Disease: Fever
+
+Employee Details
+Name       : Ravi
+Age        : 30
+Employee ID: E101
+Department : Sales
+
+Patient Details
+Name       : Meena
+Age        : 45
+Patient ID : P202
+Disease    : Fever
+```
